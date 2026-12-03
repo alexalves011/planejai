@@ -38,13 +38,13 @@ export function SimulationResultsPage() {
             icon={Goal}
             label="Custo da Meta"
             value={data.goalAmount}
-            subtitle={data.goalNeme}
+            subtitle={data.goalName}
           />
           <Card
             icon={CalendarClock}
             label="Prazo"
-            value={`${data.goalDeadLine} messes`}
-            subtitle="Prazo para atiginr a meta"
+            value={`${data.goalDeadline} meses`}
+            subtitle="Prazo para atingir a meta"
           />
 
           <Card

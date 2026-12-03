@@ -84,7 +84,7 @@ export const simulationFormSteps = [
       emojiIcon: '✨',
     },
   },
-] satisfies FormStepProps[]
+] as const satisfies readonly FormStepProps[]
 
 export type SimulationFormData = Record<
   (typeof simulationFormSteps)[number]['id'],
