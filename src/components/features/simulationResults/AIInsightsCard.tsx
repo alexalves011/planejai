@@ -4,6 +4,7 @@ import Skeleton from 'react-loading-skeleton'
 
 import { Content } from '@/components/features/insights/Content'
 import { Error } from '@/components/features/insights/Error'
+import { useInsight } from '@/hooks/useInsight'
 
 export function AIInsightsCard({ simulationId }: AIInsightCardProps) {
   const { insight, isLoading, error, fetchInsight } = useInsight(simulationId)
