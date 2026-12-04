@@ -6,6 +6,10 @@ import { Content } from '@/components/features/insights/Content'
 import { Error } from '@/components/features/insights/Error'
 import { useInsight } from '@/hooks/useInsight'
 
+interface AIInsightCardProps {
+  simulationId: string
+}
+
 export function AIInsightsCard({ simulationId }: AIInsightCardProps) {
   const { insight, isLoading, error, fetchInsight } = useInsight(simulationId)
 

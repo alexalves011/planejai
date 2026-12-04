@@ -3,6 +3,8 @@ import {
   type SimulationRecord,
 } from '@/data/simulation'
 
+export type { SimulationRecord } from '@/data/simulation'
+
 const LOCAL_STORAGE_KEY = 'simulation-data'
 
 export const useSimulationStorage = () => {
