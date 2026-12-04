@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 import { CardHistoricoSimulation } from '@/components/features/historico/CardHistoricoSimulation'
 import { PageHero } from '@/components/shared/PageHero'
@@ -8,10 +9,11 @@ interface SimulationStorageItem {
   goalName: string
   goalAmount: string
   goalDeadline: string
-  expenses: string
+  debts: string
 }
 
 export function HistoricoSimulations() {
+  const navigate = useNavigate()
   const [simulations, setSimulations] = useState<SimulationStorageItem[]>(
     () => {
       return JSON.parse(localStorage.getItem('simulation-data') ?? '[]')
@@ -31,8 +33,6 @@ export function HistoricoSimulations() {
     localStorage.setItem('simulation-data', JSON.stringify(updatedSimulations))
   }
 
-
-
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
       <PageHero
@@ -40,18 +40,29 @@ export function HistoricoSimulations() {
         subTiltle="Acompanhe o histórico de seus planos finaceiros."
       />
 
-      <div className="mt-8 flex flex-col gap-4">
-        {simulations.map((itemHistorico) => (
-          <CardHistoricoSimulation
-            key={itemHistorico.id}
-            tiltle={itemHistorico.goalName}
-            meta={itemHistorico.goalAmount}
-            prazo={itemHistorico.goalDeadline}
-            economia={itemHistorico.expenses}
-            onDelete={() => handleDeleteSimulation(itemHistorico.id)}
-          />
-        ))}
-      </div>
+      {simulations.length === 0 ? (
+        <>
+          <h2 className="text-foreground text-lg font-semibold" > Nenhuma simulação encontrada </h2>
+          <p className="text-muted-foreground mt-1.5 max-w-md text-sm">
+            Você ainda não criou nenhum plano financeiro. Comece agora mesmo
+            para acompanhar suas metas por aqui.
+          </p>
+        </>
+      ) : (
+        <div className="mt-8 flex flex-col gap-4">
+          {simulations.map((itemHistorico) => (
+            <CardHistoricoSimulation
+              key={itemHistorico.id}
+              tiltle={itemHistorico.goalName}
+              meta={itemHistorico.goalAmount}
+              prazo={itemHistorico.goalDeadline}
+              economia={itemHistorico.debts}
+              onDelete={() => handleDeleteSimulation(itemHistorico.id)}
+              onNavigate={() => navigate(`/resultado/${itemHistorico.id}`)}
+            />
+          ))}
+        </div>
+      )}
     </main>
   )
 }
